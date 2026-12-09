@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,10 +21,13 @@
     <p>Film photographs</p>
   </header>
 
-  <!-- One line per photo. File names are case-sensitive: .JPG is not .jpg -->
-  <img src="photos/leonard5429-R1-19-17A.JPG" alt="" loading="lazy">
-  <img src="photos/leonard5429-R1-05-31A.JPG" alt="" loading="lazy">
-  <img src="photos/photo3.JPG" alt="" loading="lazy">
-  <img src="photos/barhydt2310-R1-09-14A.JPG" alt="" loading="lazy">
+  {% comment %}
+    GitHub Pages adds one <img> for every file in the photos folder, sorted by file name.
+    The two --- lines at the top of this file turn that on: keep them.
+  {% endcomment %}
+  {% assign files = site.static_files | sort: "path" %}
+  {% for file in files %}{% if file.path contains "/photos/" %}
+  <img src="photos/{{ file.name }}" alt="" loading="lazy">
+  {% endif %}{% endfor %}
 </body>
 </html>
