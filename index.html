@@ -22,12 +22,23 @@
   </header>
 
   {% comment %}
-    GitHub Pages adds one <img> for every file in the photos folder, sorted by file name.
+    GitHub Pages adds one <img> for every file in the photos folder:
+    barhydt photos first, then leonard, then any others.
+    Each group is newest first (reverse file-name order).
     The two --- lines at the top of this file turn that on: keep them.
   {% endcomment %}
-  {% assign files = site.static_files | sort: "path" %}
-  {% for file in files %}{% if file.path contains "/photos/" %}
+  {% assign files = site.static_files | sort: "path" | reverse %}
+
+  {% for file in files %}{% if file.path contains "/photos/barhydt" %}
   <img src="photos/{{ file.name }}" alt="" loading="lazy">
   {% endif %}{% endfor %}
+
+  {% for file in files %}{% if file.path contains "/photos/leonard" %}
+  <img src="photos/{{ file.name }}" alt="" loading="lazy">
+  {% endif %}{% endfor %}
+
+  {% for file in files %}{% if file.path contains "/photos/" %}{% unless file.path contains "/photos/barhydt" or file.path contains "/photos/leonard" %}
+  <img src="photos/{{ file.name }}" alt="" loading="lazy">
+  {% endunless %}{% endif %}{% endfor %}
 </body>
 </html>
