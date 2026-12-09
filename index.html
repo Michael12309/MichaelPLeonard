@@ -7,12 +7,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Michael Leonard</title>
   <style>
-    body { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-bottom: 64px;
+    body { max-width: 640px; margin: 0; padding: 24px clamp(16px, 5vw, 64px); }
+    header { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 64px;
              font: 12px ui-monospace, Menlo, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; }
     header h1, header p { margin: 0; font: inherit; }
     header p { color: #888; }
-    img { display: block; width: 100%; aspect-ratio: auto 3 / 2; max-height: 640px; object-fit: contain; margin-bottom: 64px; }
+    img { display: block; width: 100%; aspect-ratio: auto 3 / 2; max-height: 640px; object-fit: contain; object-position: left; margin-bottom: 64px; }
   </style>
 </head>
 <body>
