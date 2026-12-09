@@ -1,0 +1,4 @@
+# Created when you run Jekyll locally
+_site/
+.jekyll-cache/
+.jekyll-metadata
